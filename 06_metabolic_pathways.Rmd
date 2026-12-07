@@ -1,7 +1,7 @@
 ---
 title: "BBD Metagenome: Metabolic Pathways"
-author: "Your Name"
-date: "`r Sys.Date()`"
+author: "Ran Zhang"
+date: "2026/12/07"
 output:
   github_document:
     html_preview: false
@@ -17,9 +17,56 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
-<!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
--->
+
 
 Metabolic pathways inferred from the Prokka annotations with MinPath. Commands for this step were run in `minpath/`.
+```chunk
+#move to folder minipath
+cd ~/bbd-metagenome/minpath
+#lookat tsv file
+head ../prokka/metabat.5/metabat.5.tsv
+#pick out locus_tag and EC_number
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '{print $1,$5}'
+#keep lines with AC nubmer
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{print $1,$5}'
+#remove head line
+head ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+#processing whole file
+cat ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus'
+#save as
+cat ../prokka/metabat.5/metabat.5.tsv | awk -F '\t' '$5{OFS="\t";print $1,$5}' | grep -v '^locus' > metabat.5.ec
+#run minipath
+minpath -ec metabat.5.ec -report metabat.5.ec.report -details metabat.5.ec.details
+#check result
+head metabat.5.ec.report 
+
+#check prokka result(xxx is number)
+tail ../prokka/slurm-610.out
+
+while read bin;do 
+  cat ../prokka/$bin/${bin}.tsv | awk -F '\t' '$5{printf("%s\t%s\n", $1,$5)}' | grep -v '^locus' > ${bin}.ec 
+done < ../checkm/bbd_topbins.txt
+#run minimap on all
+while read bin;do 
+  minpath -ec ${bin}.ec -report ${bin}.ec.report -details ${bin}.ec.details
+done < ../checkm/bbd_topbins.txt
+#find out "PWY-101", photosynthesis
+grep 'PWY-101' *.ec.report
+
+#find out metabat 3/5/8
+grep 'metabat.3' ../gtdbtk/gtdbtk.bac120.summary.tsv
+
+#find out 'PWY-5360', superpathway of tetrathionate reduction
+grep 'PWY-5360' *.ec.report
+
+#find out metabat 68
+grep 'metabat.68' ../gtdbtk/gtdbtk.bac120.summary.tsv
+```
+Result for PWY-101
+contig_125.ec.report:path PWY-101 any n/a  naive 1  minpath 0  fam0  4  fam-found  1  name  photosynthesis light reactions
+metabat.3.ec.report:path PWY-101 any n/a  naive 1  minpath 1  fam0  4  fam-found  4  name  photosynthesis light reactions
+metabat.5.ec.report:path PWY-101 any n/a  naive 1  minpath 1  fam0  4  fam-found  1  name  photosynthesis light reactions
+metabat.8.ec.report:path PWY-101 any n/a  naive 1  minpath 1  fam0  4  fam-found  1  name  photosynthesis light reactions
+
+Result of PWY-5360
+metabat.68.ec.report:path PWY-5360 any n/a  naive 1  minpath 0  fam0  3  fam-found  1  name  superpathway of tetrathionate reduction (Salmonella typhimurium)

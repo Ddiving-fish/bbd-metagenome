@@ -1,7 +1,7 @@
 ---
 title: "BBD Metagenome: Assembly"
-author: "Your Name"
-date: "`r Sys.Date()`"
+author: "Ran Zhang"
+date: "2026/12/07"
 output:
   github_document:
     html_preview: false
@@ -17,9 +17,17 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
-<!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
--->
+
 
 Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.
+
+Ref [run_flye_bbd.sh](flye/run_flye_bbd.sh)
+#run flye, put fragments together to make longer contigs
+```bash
+#run in terminal
+cd ~/bbd-metagenome/flye
+ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz
+#shell script
+sbatch run_flye_bbd.sh
+```
+

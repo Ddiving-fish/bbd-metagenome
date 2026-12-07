@@ -1,7 +1,7 @@
 ---
 title: "BBD Metagenome: Taxonomy"
-author: "Your Name"
-date: "`r Sys.Date()`"
+author: "Ran Zhang"
+date: "2026/12/07"
 output:
   github_document:
     html_preview: false
@@ -17,9 +17,18 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
-<!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
--->
+
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
+```chunk
+## move to folder gtbtk
+cd ~/bbd-metagenome/gtdbtk
+#build loop find out target bins base on "bbd_topbins"
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt
+ls genomes
+
+ls -l out/gtdbtk.bac120.summary.tsv
+#copy and paste gtbtk.bac120.summary.tsv to upper folder
+```

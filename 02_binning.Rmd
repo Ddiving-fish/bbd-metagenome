@@ -1,7 +1,7 @@
 ---
 title: "BBD Metagenome: Binning"
-author: "Your Name"
-date: "`r Sys.Date()`"
+author: "Ran Zhang"
+date: "2026/12/07"
 output:
   github_document:
     html_preview: false
@@ -17,9 +17,17 @@ knitr::opts_hooks$set(engine = function(options) {
 })
 ```
 
-<!--
-Explain what this step does and why, and copy each command you ran into a
-bash chunk. R chunks run from the top of the repository.
--->
+
 
 Binning of the assembled contigs into genomes with MetaBAT 2. Commands for this step were run in `metabat/`.
+```bash
+##relocate to metabat folder
+cd ~/bbd-metagenome/metabat
+##Extract depth information
+cat ../flye/bbd/assembly_info.txt  | grep -v '#' | awk '{OFS="\t";print $1,$3}' > depths_bbd.txt
+##Reorder contigs based on depth, save in "assembly_bbd_ordered.fasta"
+cat depths_bbd.txt | awk '{print $1}' | xargs samtools faidx ../flye/bbd/assembly.fasta > assembly_bbd_ordered.fasta
+##Run metabat
+metabat2 -i assembly_bbd_ordered.fasta -a depths_bbd.txt --cvExt -o bins_bbd/metabat --seed 5
+```
+
