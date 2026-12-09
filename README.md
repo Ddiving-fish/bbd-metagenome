@@ -6,7 +6,7 @@ template text with your own introduction. A few sentences is enough: what
 the data are, what you did with them and what you found.
 -->
 
-Assembly, binning and functional analysis of a nanopore metagenome from black band disease (BBD) on the coral *Acropora hyacinthus*, done for [Workshop 4](https://mb5370.bioinformatics.guide/workshop4.html) of the MB5370 Marine Genomics module.
+This project uses the metagenomic sequencing data to classify the assembled contigs into bins using metabat2, and then performed some functional analysis on the genomes to see what genes are prominent in the bacterial community of black band disease (BBD). The data is collect by JCU PhD student Julia Hung. 
 
 ## Analysis
 
@@ -37,19 +37,4 @@ Each step has a numbered RMarkdown file at the top of the repository and a folde
 
 `index.Rmd` joins all six steps into one web page. Knit it to make `index.html`.
 
-<!--
-Notes on working in this repository (you can delete this once you've read it):
 
-- Every folder the analysis needs is already here, so you won't need mkdir.
-  If a command complains that a folder doesn't exist, run pwd to check where
-  you are.
-- Run commands in the Terminal, then copy them into a bash chunk in the
-  matching .Rmd. Knitting shows bash chunks but doesn't run them again, so
-  long jobs and sbatch submissions won't be repeated.
-- R chunks run from the top of the repository, so give paths like
-  checkm/checkm_results_bbd.txt.
-- Git ignores everything inside the analysis folders except shell scripts
-  and small summary tables (.txt and .tsv files) saved directly in the
-  folder. Reads, assemblies and bins are far too big for git. Never use
-  git add -f to get around this.
--->
